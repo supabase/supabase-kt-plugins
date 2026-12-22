@@ -31,7 +31,8 @@ kotlin {
         }
     }
     jvmToolchain(11)
-    composeTargets(JvmTarget.JVM_11)
+    // googleid 1.2.1+ requires minSdk 24
+    composeTargets(JvmTarget.JVM_11, androidMinSdk = 24)
     iosTargets()
     targets.forEach {
         if (it is org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget) {

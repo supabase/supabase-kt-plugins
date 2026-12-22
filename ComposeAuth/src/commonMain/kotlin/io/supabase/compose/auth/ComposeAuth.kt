@@ -10,6 +10,7 @@ import io.supabase.compose.auth.composable.NativeSignInState
 import io.supabase.logging.SupabaseLogger
 import io.supabase.logging.createLogger
 import io.supabase.logging.d
+import io.supabase.logging.e
 import io.supabase.plugins.CustomSerializationConfig
 import io.supabase.plugins.CustomSerializationPlugin
 import io.supabase.plugins.SupabasePlugin
@@ -17,6 +18,8 @@ import io.supabase.plugins.SupabasePluginProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
@@ -138,7 +141,12 @@ internal class ComposeAuthImpl(
                 .onEach {
                     if(it is SessionStatus.NotAuthenticated && it.isSignOut) {
                         logger.d { "Received sign out event from Supabase, clearing any Google credentials..." }
-                        config.googleLoginConfig?.handleSignOut?.invoke()
+                        try {
+                            config.googleLoginConfig?.handleSignOut?.invoke()
+                        } catch (e: Exception) {
+                            currentCoroutineContext().ensureActive()
+                            logger.e(e) { "Error while clearing Google credentials" }
+                        }
                     }
                 }
                 .launchIn(scope)

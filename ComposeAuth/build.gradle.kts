@@ -62,6 +62,12 @@ kotlin {
                 implementation(libs.androidx.activity.compose)
             }
         }
+        jvmTest {
+            dependencies {
+                implementation(libs.bundles.testing)
+                implementation(project(":test-common"))
+            }
+        }
     }
 }
 

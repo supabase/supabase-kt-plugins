@@ -50,13 +50,14 @@ internal fun KotlinMultiplatformExtension.androidLibrary(
 
 fun KotlinMultiplatformExtension.configuredAndroidTarget(
     jvmTarget: JvmTarget = JvmTarget.JVM_1_8,
+    minSdk: Int = 23,
 ) {
     androidLibrary {
         compilerOptions {
             this.jvmTarget.set(jvmTarget)
         }
         compileSdk = 37
-        minSdk = 23
+        this.minSdk = minSdk
         aarMetadata {
             minCompileSdk = 23
         }
@@ -65,8 +66,8 @@ fun KotlinMultiplatformExtension.configuredAndroidTarget(
     }
 }
 @OptIn(ExperimentalKotlinGradlePluginApi::class)
-fun KotlinMultiplatformExtension.jvmTargets(jvmTarget: JvmTarget = JvmTarget.JVM_1_8) {
-    configuredAndroidTarget(jvmTarget)
+fun KotlinMultiplatformExtension.jvmTargets(jvmTarget: JvmTarget = JvmTarget.JVM_1_8, androidMinSdk: Int = 23) {
+    configuredAndroidTarget(jvmTarget, androidMinSdk)
     configuredJvmTarget(jvmTarget)
 }
 
@@ -114,8 +115,9 @@ fun KotlinMultiplatformExtension.allTargets() {
 
 fun KotlinMultiplatformExtension.composeTargets(
     jvmTarget: JvmTarget = JvmTarget.JVM_1_8,
+    androidMinSdk: Int = 23,
 ) {
-    jvmTargets(jvmTarget)
+    jvmTargets(jvmTarget, androidMinSdk)
     jsTarget()
     iosTargets()
     wasmJsTarget()
